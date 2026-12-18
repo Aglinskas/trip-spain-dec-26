@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spain Dec ’26 Trips</title>
-<meta name="description" content="Day trips and multi-day trips from Torrevieja, December 2026.">
+<title>Spain from Torrevieja · trip ideas</title>
+<meta name="description" content="Day trips, hikes, via ferratas, scenic drives, animals, museums, activities and multi-day trips from Torrevieja.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -9,7 +9,7 @@
 :root{
   --paper:#F6F2EC; --card:#FFFFFF; --ink:#2A1F1A; --muted:#6E625A; --line:#E2D8CC;
   --sea:#0B6E8A; --sea-soft:#DCEBF0; --terra:#C2532F; --terra-soft:#F6E3DA; --ochre:#B07A12; --ochre-soft:#F5EAD2;
-  --olive:#56702F; --olive-soft:#E6EDDA; --plum:#7D4A8F; --plum-soft:#EFE4F3;
+  --olive:#56702F; --olive-soft:#E6EDDA; --plum:#7D4A8F; --plum-soft:#EFE4F3; --teal:#1F7A6B; --teal-soft:#DDEEE9;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --ui:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -17,11 +17,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#17120F; --card:#221B17; --ink:#F0E7DE; --muted:#B3A598; --line:#3A302A;
   --sea:#5BB8D3; --sea-soft:#14323C; --terra:#F07E5A; --terra-soft:#3A2219; --ochre:#E2AE48; --ochre-soft:#362A12;
-  --olive:#A5C77B; --olive-soft:#232D17; --plum:#C99BDB; --plum-soft:#2D2034; color-scheme:dark}}
+  --olive:#A5C77B; --olive-soft:#232D17; --plum:#C99BDB; --plum-soft:#2D2034; --teal:#6FCDB8; --teal-soft:#16302B; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#17120F; --card:#221B17; --ink:#F0E7DE; --muted:#B3A598; --line:#3A302A;
   --sea:#5BB8D3; --sea-soft:#14323C; --terra:#F07E5A; --terra-soft:#3A2219; --ochre:#E2AE48; --ochre-soft:#362A12;
-  --olive:#A5C77B; --olive-soft:#232D17; --plum:#C99BDB; --plum-soft:#2D2034; color-scheme:dark}
+  --olive:#A5C77B; --olive-soft:#232D17; --plum:#C99BDB; --plum-soft:#2D2034; --teal:#6FCDB8; --teal-soft:#16302B; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -82,12 +82,27 @@ h1 span{color:var(--terra)}
 .chip.easy{background:var(--olive-soft);border-color:transparent;color:var(--olive)}
 .chip.med{background:var(--ochre-soft);border-color:transparent;color:var(--ochre)}
 .chip.hard{background:var(--terra-soft);border-color:transparent;color:var(--terra)}
+.chip.g-easy{background:var(--olive-soft);border-color:transparent;color:var(--olive)}
+.chip.g-moderate{background:var(--ochre-soft);border-color:transparent;color:var(--ochre)}
+.chip.g-hard{background:var(--terra-soft);border-color:transparent;color:var(--terra)}
+.chip.g-vhard{background:var(--plum-soft);border-color:transparent;color:var(--plum)}
+a.chip{text-decoration:none}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;font-family:var(--ui)}
+.ladder .rung{cursor:pointer;text-align:left;font:inherit;border:0;border-radius:5px;padding:9px 10px;color:#fff;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ladder .rung b{font-family:var(--display);font-size:19px;line-height:1.05;font-weight:600}
+.ladder .rung b::after{content:" →";opacity:.6}
+.ladder .rung small{font-size:13px;opacity:.92;line-height:1.25}
+.rung.g-easy{background:var(--olive)} .rung.g-moderate{background:var(--ochre)} .rung.g-hard{background:var(--terra)} .rung.g-vhard{background:var(--plum)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ladder .rung{color:#17120F}}
+:root[data-theme="dark"] .ladder .rung{color:#17120F}
+@media (max-width:640px){.ladder{grid-template-columns:1fr 1fr}}
 .chip.time{background:var(--sea-soft);border-color:transparent;color:var(--sea);font-weight:600}
 .chip.when{background:var(--plum-soft);border-color:transparent;color:var(--plum);font-weight:600}
 .notes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:6px;padding:14px 18px}
 .notes h3{font-family:var(--ui);font-size:16px;font-weight:600;margin-bottom:6px}
 .notes ul{margin:0;padding-left:20px} .notes li{margin:3px 0}
 /* cards */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{border-radius:0;aspect-ratio:3/2}
@@ -163,7 +178,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-fa
 
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
-.tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+.tile>a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink)}
 .tile:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .tile .ph{border-radius:0;aspect-ratio:4/3}
 .tile .tb{padding:11px 14px 13px;display:grid;gap:5px}
@@ -216,65 +232,190 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-fa
 .pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-family:var(--ui);font-weight:600}
 .pn a{text-decoration:none}
 body.locked{overflow:hidden}
+
+/* nav counts and the filter bar */
+.nav a[hidden]{display:none}
+.nav a i{font-style:normal;font-weight:500;font-size:12px;opacity:.7;margin-left:2px}
+.bar{max-width:1180px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;font-family:var(--ui);align-items:center;scrollbar-width:none}
+.bar>*{flex:none}
+.bar button,.bar select,.bar input{font:inherit;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);height:32px}
+.bar button{cursor:pointer}
+.bar input{width:210px;font-weight:500;color:var(--ink);padding-left:14px}
+.bar button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bar .found{font-size:13px;color:var(--muted);padding-left:6px;white-space:nowrap}
+.block{scroll-margin-top:96px}
+.sec .count{font-family:var(--ui);font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;text-transform:none;vertical-align:middle;margin-left:6px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.none{font-family:var(--ui);font-size:15px;color:var(--muted);padding:14px 16px;border:1px dashed var(--line);border-radius:8px}
+.none[hidden],.block[hidden]{display:none}
+.facts a{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.facts a:hover b{color:var(--terra)}
+/* tile extras */
+.tile .where{font-family:var(--ui);font-size:13.5px;color:var(--muted);margin-top:-2px}
+.star{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;background:rgba(0,0,0,.5);color:#fff;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center}
+.star[aria-pressed="true"]{background:#F2B400;color:#2A1F1A}
+.donebadge{display:none;position:absolute;top:10px;left:8px;font-family:var(--ui);font-weight:600;font-size:12.5px;color:#fff;background:var(--olive);padding:3px 9px;border-radius:999px}
+.tile.isdone .donebadge{display:block}
+.tile.isdone>a{opacity:.55}
+.chip.now{background:var(--teal-soft);border-color:transparent;color:var(--teal);font-weight:600}
+.chip.off{color:var(--muted)}
+/* shortlist */
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}
+.srow{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;font-family:var(--ui)}
+.srow a{flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}
+.srow img,.srow .noimg{width:64px;height:48px;object-fit:cover;border-radius:5px;flex:none;background:var(--line)}
+.srow span{min-width:0;display:grid}
+.srow b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow small{font-size:12.5px;color:var(--muted);line-height:1.3}
+.srow button{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer;font:inherit;font-size:14px}
+.srow button[aria-pressed="true"]{background:var(--olive);color:#fff;border-color:var(--olive)}
+.srow.isdone b{text-decoration:line-through;color:var(--muted)}
+/* detail extras */
+.dbar button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:8px}
+.vid{display:grid;gap:4px;font-family:var(--ui);font-size:14.5px;align-content:start}
+.vid a{font-weight:600;line-height:1.25;text-decoration:none}
+.vid small{color:var(--muted);font-size:12.5px}
+.vthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:8px;overflow:hidden;background:#000;cursor:pointer}
+.vthumb img,.vthumb iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vthumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:40px;border-radius:10px;background:rgba(200,30,30,.92);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+.notes h3 span{font-weight:500;color:var(--muted);font-size:14px;margin-left:6px}
+.notes.cost{border-left-color:var(--teal)} .notes.when{border-left-color:var(--plum)} .notes.book{border-left-color:var(--terra)}
+.notes.cost table{width:100%;border-collapse:collapse;font-family:var(--ui);font-size:14.5px;margin:2px 0 8px}
+.notes.cost td{padding:4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.notes.cost td:first-child{width:42%}
+.notes.cost td:last-child{text-align:right;font-weight:600;padding-left:12px}
+.tw>div{min-width:0}
+.notes{overflow-wrap:anywhere}
+.notes p{font-size:15.5px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:4px 0 8px;font-family:var(--ui);font-size:12px;font-weight:600;text-align:center}
+.months span{padding:4px 0;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.months span.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.months span.cur{outline:2px solid var(--ink);outline-offset:1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .months span.on{color:#17120F}}
+.srcline{font-family:var(--ui);font-size:13.5px;color:var(--muted)} .srcline a{color:var(--muted)}
+.pn{align-items:center} .pn span{font-size:13px;font-weight:500}
+@media (max-width:600px){.pn span{order:3;width:100%;text-align:center}}
 </style></head>
 <body>
-<nav class="nav"><div class="in"><a href="#plan">Shape</a><a href="#day">Day trips</a><a href="#multi">Multi-day trips</a><a href="#events">Events</a><a href="#map">Map</a><a href="#practical">Practical</a></div></nav>
+<nav class="nav"><div class="in"><a href="#picks">★ Shortlist</a><a href="#day">Day trips <i></i></a><a href="#hike">Hikes &amp; ferrata <i></i></a><a href="#drive">Scenic drives <i></i></a><a href="#wild">Animals <i></i></a><a href="#sight">Museums &amp; sights <i></i></a><a href="#thrill">Thrills <i></i></a><a href="#multi">Multi-day <i></i></a><a href="#now">Dec ’26</a><a href="#map">Map</a><a href="#practical">Practical</a></div><div class="bar" id="bar"></div></nav>
 <div class="wrap">
 
 <header class="top">
- <p class="eyebrow">Aidas, Veronica &amp; Aukse · 16 Dec 2026 – Jan 2027 · Ideas, version 2 · 19 Nov</p>
- <h1>Spain <span>in December</span></h1>
- <p class="sub">Trips from Mom’s house in Torrevieja. Each tile is a separate trip that starts and ends at home: <b>day trips</b> you can do on any day, and <b>multi-day trips</b> with Airbnbs. Pick the ones you like and string them together. Tap a tile for the itinerary, photos and map. Western Andalusia is left out, since you’ve already done Málaga, Granada, Gibraltar, Cádiz and Seville.</p>
- <ul class="facts"><li><b>16 Dec</b><span>you land</span></li><li><b>21 Dec</b><span>Mom arrives</span></li><li><b>29 Dec</b><span>Mom flies out</span></li><li><b>≈ 17:50</b><span>sunset</span></li><li><b>16–18°</b><span>day · sea ≈ 15°</span></li></ul>
+ <p class="eyebrow">Aidas, Veronica &amp; Aukse · trip ideas · updated 18 Dec 2026</p>
+ <h1>Spain <span>from Torrevieja</span></h1>
+ <p class="sub">Everything worth doing from Mom’s house, for this trip and the next ones. Each tile is one outing that starts and ends at home, with a timed plan, a map, what it costs and when it’s good. Tap ☆ to shortlist, use the bar above to filter, and open a tile for photos, videos and the route.</p>
+ <ul class="facts" id="facts"></ul>
  <div class="mosaic"><figure class="ph big"><img src="img/monsul.jpg" alt="Cabo de Gata" width="1200" height="798"><span class="lbl">Cabo de Gata</span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Playa_de_M%C3%B3nsul,_San_Jos%C3%A9,_Almer%C3%ADa.jpg" target="_blank" rel="noopener">Vadevoz · CC0</a></figcaption></figure><figure class="ph "><img src="img/albarracin.jpg" alt="Albarracín" width="1200" height="830"><span class="lbl">Albarracín</span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Albarrac%C3%ADn,_Teruel,_Espa%C3%B1a,_2014-01-10,_DD_120.JPG" target="_blank" rel="noopener">Diego Delso · CC BY-SA 3.0</a></figcaption></figure><figure class="ph "><img src="img/guadalest.jpg" alt="Guadalest" width="1200" height="800"><span class="lbl">Guadalest</span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Campanario,_Guadalest,_Alicante,_Espa%C3%B1a,_2023-01-21,_DD_21.jpg" target="_blank" rel="noopener">Diego Delso · CC BY-SA 4.0</a></figcaption></figure></div>
 </header>
 
-<section class="block" id="plan">
- <h2 class="sec">The shape of the trip</h2>
+<section class="block" id="picks">
+ <h2 class="sec">Your shortlist</h2>
+ <div id="shortlist"></div>
+</section>
+
+<section class="block" id="day">
+ <h2 class="sec">Day trips <span class="count" id="count-day"></span></h2>
+ <p class="lede muted">Towns, coast and nature, from Torrevieja and back the same day. Times are door to door, including driving, and drive times are without traffic.</p>
+ <div class="filters" id="filters-day"></div>
+ <div class="tiles" id="tiles-day"></div>
+ <p class="none" id="none-day" hidden>Nothing here matches the filters in the bar above.</p>
+</section>
+
+<section class="block" id="hike">
+ <h2 class="sec">Hikes &amp; via ferrata <span class="count" id="count-hike"></span></h2>
+ <p class="lede muted">Mountain days from Torrevieja and back, from an easy lighthouse walk to a summit that takes the whole day. Via ferratas are climbing routes with fixed steel cables, rungs and bridges: you clip in with a harness and two lanyards, so no climbing experience is needed for the easy grades. Tap a level to filter.</p>
+ <div class="ladder" id="ladder"></div>
+ <div class="filters" id="filters-hike"></div>
+ <div class="tiles" id="tiles-hike"></div>
+ <p class="none" id="none-hike" hidden>Nothing here matches the filters in the bar above.</p>
+ <div class="pairs" id="alsoHikes"></div>
+ <div class="grid2">
+  <div class="notes" style="border-left-color:var(--plum)"><h3>Via ferrata basics</h3><ul>
+   <li><b>Grades</b> run from K1 (a walk with cables) to K6 (overhanging, very strenuous). K2 is a good first go; K4 and above need strong arms and a head for heights.</li>
+   <li><b>Gear</b>, each: a harness, a Y-lanyard with an energy absorber (EN 958) and a helmet, plus gloves. A regular climbing rope-and-sling setup is <i>not</i> safe on a ferrata.</li>
+   <li><b>Guide or rent:</b> guided trips cost about €35–50 each with all the gear (Civitatis, Manawa, Picuco). To go on your own, rent kits from a shop such as Alicante Aventura in Villajoyosa. Book a few days ahead: winter weekdays have fewer departures.</li>
+   <li><b>Weather:</b> don’t go in rain, strong wind or if there’s a thunderstorm risk. Wet rock and steel are slippery and the cables attract lightning.</li>
+  </ul></div>
+  <div class="notes"><h3>Winter mountain notes</h3><ul>
+  <li><b>Daylight</b> runs ≈ 08:10–17:50. Start long routes by 09:00 and set a turnaround time.</li>
+  <li><b>Cold up high:</b> at 1,000–1,500 m (Aitana, Puig Campana, Cabeçó d’Or) expect 0–8 °C and wind, even when the coast is 18 °C. Bring a hat, gloves and a windproof jacket.</li>
+  <li><b>After heavy rain</b> (a <i>DANA</i>), skip gorges and limestone scrambles for a day or two.</li>
+  <li><b>Offline map:</b> download the route in Wikiloc or komoot first, since signal drops in the valleys. The emergency number is <b>112</b>.</li>
+ </ul></div>
+ </div>
+</section>
+
+<section class="block" id="drive">
+ <h2 class="sec">Scenic drives <span class="count" id="count-drive"></span></h2>
+ <p class="lede muted">Days where the road is the point: passes, cliff roads, gorges and badlands, with short stops at viewpoints. All of them are on tarmac a small rental car can handle unless the plan says otherwise.</p>
+ <div class="tiles" id="tiles-drive"></div>
+ <p class="none" id="none-drive" hidden>Nothing here matches the filters in the bar above.</p>
+</section>
+
+<section class="block" id="wild">
+ <h2 class="sec">Animals <span class="count" id="count-wild"></span></h2>
+ <p class="lede muted">Flamingos, ibex, vultures and dolphins in the wild, with honest odds of seeing them, plus the zoos and aquariums that are worth the ticket.</p>
+ <div class="tiles" id="tiles-wild"></div>
+ <p class="none" id="none-wild" hidden>Nothing here matches the filters in the bar above.</p>
+</section>
+
+<section class="block" id="sight">
+ <h2 class="sec">Museums &amp; sights <span class="count" id="count-sight"></span></h2>
+ <p class="lede muted">Science and archaeology museums, submarines, mines, show caves, thermal baths and odd places. Most work on a rainy day or in the summer heat.</p>
+ <div class="tiles" id="tiles-sight"></div>
+ <p class="none" id="none-sight" hidden>Nothing here matches the filters in the bar above.</p>
+</section>
+
+<section class="block" id="thrill">
+ <h2 class="sec">Thrills <span class="count" id="count-thrill"></span></h2>
+ <p class="lede muted">Things you book and pay for: flying, driving, diving, rafting. Each one names a real operator, the price and what the day looks like. Check the weather rules before paying.</p>
+ <div class="tiles" id="tiles-thrill"></div>
+ <p class="none" id="none-thrill" hidden>Nothing here matches the filters in the bar above.</p>
+</section>
+
+<section class="block" id="multi">
+ <h2 class="sec">Multi-day trips <span class="count" id="count-multi"></span></h2>
+ <p class="lede muted">Road trips of two to six days that leave from Torrevieja and come back to it. The picture on each tile is the route.</p>
+ <div class="tiles" id="tiles-multi"></div>
+ <p class="none" id="none-multi" hidden>Nothing here matches the filters in the bar above.</p>
+ <h3 class="h3">Side by side</h3>
+ <div class="tblwrap"><table class="cmp" id="cmp"></table></div>
+</section>
+
+<section class="block" id="now">
+ <h2 class="sec">This trip: Dec ’26 – Jan ’27</h2>
+ <ul class="facts"><li><b>16 Dec</b><span>you land</span></li><li><b>21 Dec</b><span>Mom arrives</span></li><li><b>29 Dec</b><span>Mom flies out</span></li><li><b>14 Jan</b><span>car goes back</span></li><li><b>≈ 17:50</b><span>sunset</span></li><li><b>16–18°</b><span>day · sea ≈ 15°</span></li></ul>
  <div class="tl">
   <div class="seg s1"><b>16 – 20 Dec</b><small>Just you two. The time for the big hikes Mom won’t do.</small></div>
   <div class="seg s2"><b>21 – 23</b><small>Torrevieja with Mom: furniture plus short day trips</small></div>
   <div class="seg s3"><b>24 – 29 Dec</b><small>Room for one multi-day trip. Mom flies on the 29th.</small></div>
-  <div class="seg s4"><b>30 Dec →</b><small>New Year’s Eve, Kings</small></div>
+  <div class="seg s4"><b>30 Dec → 14 Jan</b><small>New Year (Valencia is the plan), Kings, free days</small></div>
  </div>
  <div class="seen"><span class="muted">Already seen, so skipped:</span><span class="chip done">Málaga</span><span class="chip done">Granada</span><span class="chip done">Gibraltar</span><span class="chip done">Cádiz</span><span class="chip done">Seville</span><span class="chip done">Caminito del Rey</span></div>
  <div class="notes"><h3>A quick rule of thumb for the dates</h3><ul>
-  <li><b>16–20 Dec (you two):</b> the <a href="#trip/infierno">Barranc de l’Infern</a>, <a href="#trip/ifach">Peñón de Ifach</a> or <a href="#trip/espuna">Sierra Espuña</a>, plus <a href="#trip/tabarca">Tabarca</a> if the boats run.</li>
+  <li><b>16–20 Dec (you two):</b> anything from <a href="#hike">Hikes &amp; via ferrata</a> (there’s a sample week below), the <a href="#trip/infierno">Barranc de l’Infern</a>, <a href="#trip/ifach">Peñón de Ifach</a> or <a href="#trip/espuna">Sierra Espuña</a>, plus <a href="#trip/tabarca">Tabarca</a> if the boats run.</li>
   <li><b>21–23 Dec (with Mom):</b> the <a href="#trip/lagunarosa">pink lake</a>, <a href="#trip/elche">Elche</a>, <a href="#trip/calblanque">Calblanque &amp; Cabo de Palos</a>, <a href="#trip/alicante">Alicante</a>. Shop for Christmas on the 23rd.</li>
   <li><b>24–25 Dec:</b> plan around nature. Most sights, shops and many restaurants close on the afternoon of the 24th and all of the 25th, but beaches and trails don’t.</li>
   <li><b>24–29 Dec:</b> one multi-day trip fits here, ending back in Torrevieja (ALC is 35 min from the house). Mom’s flight on the 29th may mean coming home on the 28th.</li>
+   <li><b>30 Dec – 14 Jan (you two, with the car):</b> the longer and colder options open up: a <a href="#multi">multi-day trip</a>, the <a href="#drive">scenic drives</a>, and anything in <a href="#thrill">Thrills</a> that needs a booked slot.</li>
  </ul></div>
-</section>
-
-<section class="block" id="day">
- <h2 class="sec">Day trips</h2>
- <p class="lede muted">From Torrevieja and back the same day. Times are door to door, including driving, and drive times are without traffic.</p>
- <div class="filters" id="filters"></div>
- <div class="tiles" id="dayTiles"></div>
-</section>
-
-<section class="block" id="multi">
- <h2 class="sec">Multi-day trips</h2>
- <p class="lede muted">Each one leaves from Torrevieja and comes back to it. All are planned for three people (you, Veronica and Mom) and fit the 24–29 Dec window; each has a shorter version.</p>
- <div class="tiles" id="multiTiles"></div>
- <h3 class="h3">Side by side</h3>
- <div class="tblwrap"><table class="cmp"><thead><tr><th></th><th>Driving</th><th>Weather</th><th>Nature</th><th>Easy for Mom</th><th>Christmas-proof</th><th>Bases</th></tr></thead><tbody>
-  <tr><th><a href="#trip/almeria" style="color:#C2532F;text-decoration:none">Almería</a></th><td>≈ 930 km</td><td>Warmest, sunniest</td><td class="dots">●●●●●</td><td class="dots">●●●○○</td><td class="dots">●●●●●</td><td>2</td></tr>
-  <tr><th><a href="#trip/javea" style="color:#0B6E8A;text-decoration:none">Jávea</a></th><td>≈ 565 km</td><td>Mild</td><td class="dots">●●●●○</td><td class="dots">●●●●●</td><td class="dots">●●●●●</td><td>1</td></tr>
-  <tr><th><a href="#trip/inland" style="color:#7D4A8F;text-decoration:none">Inland</a></th><td>≈ 980 km</td><td>Cold, maybe snow</td><td class="dots">●●●●○</td><td class="dots">●●○○○</td><td class="dots">●●●○○</td><td>3</td></tr>
-  <tr><th><a href="#trip/valencia" style="color:#56702F;text-decoration:none">Valencia</a></th><td>≈ 790 km</td><td>Mild</td><td class="dots">●●○○○</td><td class="dots">●●●●●</td><td class="dots">●●●○○</td><td>1–2</td></tr>
- </tbody></table></div>
- <div class="notes" style="border-left-color:var(--terra)"><h3>My pick</h3><p><a href="#trip/almeria"><b>Almería</b></a> fits what you enjoy most: road trips with viewpoints, wild beaches, and warm, sunny weather. If Mom would rather not move around, <a href="#trip/javea"><b>Jávea</b></a> is the relaxed version, and the <a href="#trip/inland">inland trip</a> is the one to pick if you want a dramatic winter feel.</p></div>
-</section>
-
-<section class="block" id="events">
- <h2 class="sec">What’s on around your dates</h2>
- <p class="lede muted">Checked on 18 Nov 2026. Most 2026 programmes come out in early December, so check again before you go.</p>
+ <div class="grid2">
+  <div class="notes" style="border-left-color:var(--olive)"><h3>A hiking week, 16–20 Dec</h3><ul>
+   <li><b>16 Dec</b> (you land): <a href="#trip/redovan">Redován K2</a> in the afternoon. It’s 30 minutes away and takes 2–3 hours.</li>
+   <li><b>17 Dec</b>: <a href="#trip/bernia">Forat de Bèrnia</a>, a good test of your legs.</li>
+   <li><b>18 Dec</b>: an easy day: <a href="#trip/albir">Albir lighthouse &amp; Altea</a>.</li>
+   <li><b>19 Dec</b>: the big one: <a href="#trip/campana">Puig Campana</a>, or <a href="#trip/infierno">Barranc de l’Infern</a>. Pick the clearest day of the week.</li>
+   <li><b>20 Dec</b>: <a href="#trip/callosa">Callosa K3</a> in the morning, or <a href="#trip/ponoig">Ponoig</a> with a guide if Redován felt easy.</li>
+  </ul></div>
+  <div class="notes" style="border-left-color:var(--terra)"><h3>My pick for 24–29 Dec</h3><p><a href="#trip/almeria"><b>Almería</b></a> fits what you enjoy most: road trips with viewpoints, wild beaches, and warm, sunny weather. If Mom would rather not move around, <a href="#trip/javea"><b>Jávea</b></a> is the relaxed version, and the <a href="#trip/inland">inland trip</a> is the one to pick if you want a dramatic winter feel.</p></div>
+ </div>
+ <h3 class="h3">What’s on around these dates</h3>
+ <p class="lede muted">Checked on 18 Nov 2026. Check the programmes again before you go.</p>
  <div class="grid"><article class="card"><figure class="ph "><img src="img/belen.jpg" alt="" loading="lazy" width="960" height="712"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Bel%C3%A9n_Gigante_02.jpg" target="_blank" rel="noopener">Varondán · CC BY-SA 4.0</a></figcaption></figure><div class="bd"><div class="evdate">Dec – 6 Jan</div><h3>Christmas in Alicante</h3><div class="where">Alicante centre · 45 min</div>
 <p>A Christmas craft market on Paseo Federico Soto, plus lights along the Rambla and the Explanada. In recent years the city also built a monumental nativity scene with giant figures in front of the Town Hall. Go up to Santa Bárbara castle for sunset over the bay, then walk down through the old Santa Cruz quarter.</p><div class="status">Market listed for 1 Dec – 6 Jan (another listing says 20 Dec – 5 Jan). The 2026 nativity scene isn’t confirmed yet.</div><div class="links"><a href="https://www.alicante.es/es/node/47112" target="_blank" rel="noopener">Alicante Christmas programme ↗</a> <a href="https://www.google.com/maps/search/?api=1&query=Paseo%20de%20Federico%20Soto%2C%20Alicante" target="_blank" rel="noopener">Map ↗</a></div></div></article><article class="card"><figure class="ph "><img src="img/venida.jpg" alt="" loading="lazy" width="960" height="770"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Santa_Mar%C3%ADa,_Elche,_Espa%C3%B1a,_2014-07-05,_DD_03.JPG" target="_blank" rel="noopener">Diego Delso · CC BY-SA 4.0</a></figcaption></figure><div class="bd"><div class="evdate">26 – 30 Dec</div><h3>Venida de la Virgen</h3><div class="where">Elche & Santa Pola · 35–40 min</div>
 <p>Elche re-enacts the legend of the Virgin’s statue washing up on the beach in 1370. <b>28 Dec, before dawn</b>: a pilgrimage walks from Tamarit beach in Santa Pola to Elche. <b>29 Dec</b>: the main procession, with dozens of children dressed as angels. It has regional tourist-interest status, and pairs well with the Palmeral.</p><div class="status">Listed for 26–30 Dec 2026. The hour-by-hour programme isn’t out yet.</div><div class="links"><a href="https://www.comunitatvalenciana.com/es/alacant-alicante/elx-elche/fiestas/festividad-de-la-venida-de-la-virgen" target="_blank" rel="noopener">Festival page ↗</a> <a href="https://www.google.com/maps/search/?api=1&query=Bas%C3%ADlica%20de%20Santa%20Mar%C3%ADa%2C%20Elche" target="_blank" rel="noopener">Map ↗</a></div></div></article><article class="card"><figure class="ph "><img src="img/enfarinats.jpg" alt="" loading="lazy" width="960" height="720"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Enfarinats.JPG" target="_blank" rel="noopener">Fotógrafo Ibi · CC BY-SA 4.0</a></figcaption></figure><div class="bd"><div class="evdate">28 Dec</div><h3>Els Enfarinats</h3><div class="where">Ibi · 1 h 10</div>
 <p>On the Day of the Holy Innocents (Spain’s April Fools’ Day), the “Enfarinats” stage a mock coup, run the town for a day and “fine” people, all in a battle of flour, eggs and firecrackers. It’s about 200 years old and very photogenic. Watch from the edges or wear clothes you can throw away. <b>Xixona</b>, the turrón town, is 15 minutes away for an afternoon visit.</p><div class="status">Always held on 28 Dec. The 2026 programme isn’t out yet.</div><div class="links"><a href="https://www.comunitatvalenciana.com/en/alacant-alicante/ibi/fiestas/festes-d-hivern" target="_blank" rel="noopener">About the festival ↗</a> <a href="https://www.google.com/maps/search/?api=1&query=Ibi%2C%20Alicante" target="_blank" rel="noopener">Map ↗</a></div></div></article><article class="card"><figure class="ph "><img src="img/nochevieja.jpg" alt="" loading="lazy" width="960" height="720"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Palmera_Monumental_Alicante_2017_-_Flickr_-_Suso_Sinmiedo.jpg" target="_blank" rel="noopener">Jesús Alenda · CC BY 2.0</a></figcaption></figure><div class="bd"><div class="evdate">31 Dec</div><h3>New Year’s Eve</h3><div class="where">Any town square</div>
-<p>Eat 12 grapes on the 12 chimes at midnight. The biggest party nearby is in <b>Alicante</b> (Town Hall square and Postiguet beach). Torrevieja has its own celebration on the seafront. Restaurants mostly offer set menus that night, so book early.</p><div class="status">The car plan returns the car on 30 Dec, so either extend the rental or take a taxi that night.</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Playa%20del%20Postiguet%2C%20Alicante" target="_blank" rel="noopener">Map ↗</a></div></div></article><article class="card"><figure class="ph "><img src="img/alcoy.jpg" alt="" loading="lazy" width="960" height="640"><figcaption><a href="https://commons.wikimedia.org/wiki/File:ReyesMagosAlcoy2020.jpg" target="_blank" rel="noopener">Misterfan2000 · CC BY-SA 4.0</a></figcaption></figure><div class="bd"><div class="evdate">3 – 5 Jan 2027</div><h3>Three Kings in Alcoy</h3><div class="where">Alcoy · 1 h 20</div>
+<p>Eat 12 grapes on the 12 chimes at midnight. The biggest party nearby is in <b>Alicante</b> (Town Hall square and Postiguet beach). Torrevieja has its own celebration on the seafront. Restaurants mostly offer set menus that night, so book early.</p><div class="status">You have the car until 14 Jan, but city-centre parking is hard that night: park outside the centre or take a taxi.</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Playa%20del%20Postiguet%2C%20Alicante" target="_blank" rel="noopener">Map ↗</a></div></div></article><article class="card"><figure class="ph "><img src="img/alcoy.jpg" alt="" loading="lazy" width="960" height="640"><figcaption><a href="https://commons.wikimedia.org/wiki/File:ReyesMagosAlcoy2020.jpg" target="_blank" rel="noopener">Misterfan2000 · CC BY-SA 4.0</a></figcaption></figure><div class="bd"><div class="evdate">3 – 5 Jan 2027</div><h3>Three Kings in Alcoy</h3><div class="where">Alcoy · 1 h 20</div>
 <p>Possibly the oldest Three Kings parade in Spain, protected as intangible cultural heritage. It runs over several days: Les Pastoretes (3 Jan), the Bando Real (4 Jan), then the big evening Cabalgata on <b>5 Jan</b>, when ladders go up to the balconies to deliver gifts, ending with fireworks. Only relevant if you stay into January.</p><div class="status">Parade listed for 5 Jan 2027. Times at alcoyturismo.com.</div><div class="links"><a href="https://www.comunitatvalenciana.com/es/alacant-alicante/alcoi-alcoy/eventos/cabalgata-de-reyes-magos-de-alcoy" target="_blank" rel="noopener">Event page ↗</a> <a href="https://www.google.com/maps/search/?api=1&query=Alcoi" target="_blank" rel="noopener">Map ↗</a></div></div></article></div>
  <div class="notes"><h3>Holidays that change opening hours</h3><ul>
   <li><b>24 Dec</b>: shops and sights close mid-afternoon, and many restaurants close for the evening, which is family dinner (<i>Nochebuena</i>).</li>
@@ -285,15 +426,18 @@ body.locked{overflow:hidden}
 
 <section class="block" id="map">
  <h2 class="sec">Everything on one map</h2>
- <p class="lede muted">Blue = day trips, purple = events, lines = multi-day trips. Tap a pin or a line to open that trip; use the layer box to hide routes.</p>
+ <p class="lede muted">One colour per kind of trip; lines are the multi-day routes. Tap a pin or a line to open that trip, and use the layer box to hide kinds you don’t want.</p>
  <div class="map" id="ovmap"></div>
 </section>
 
 <section class="block" id="practical">
  <h2 class="sec">Practical notes</h2>
  <div class="notes"><ul>
-  <li><b>Car:</b> the recommended rental (Hertz at ALC, 16–30 Dec; not booked yet) covers all of this. Three adults fit fine in an Economy car. Extend the rental if you stay past the 30th.</li>
-  <li><b>Daylight:</b> sunrise ≈ 08:10, sunset ≈ 17:50 on the coast. Start big hikes by 09:00.</li>
+  <li><b>Car:</b> every trip here works in a normal small car; none needs a 4x4. Costs assume about €0.10 of fuel per km. This trip’s rental runs to 14 Jan with unlimited km.</li>
+  <li><b>Tolls:</b> the AP-7 that passes Torrevieja (Crevillent–Cartagena) is a toll road; one stretch alone, Los Montesinos–La Zenia, was €2.88 in low season and €5.08 in summer at last check. Costs here assume the free roads (N-332, A-7, CV-905 and the like), which usually add 10 minutes or so each way: turn on “avoid tolls” in Google Maps, or pay if you’re short of time.</li>
+  <li><b>Daylight:</b> in December sunrise ≈ 08:10, sunset ≈ 17:50 on the coast; in June ≈ 06:40 and 21:30. Plans are timed for a winter day, so in summer start earlier and rest at midday.</li>
+  <li><b>Summer:</b> from mid-June to mid-September, inland hikes and via ferratas are for dawn starts only (35 °C+ by noon). Use the “Good in …” filter: it follows the current month.</li>
+  <li><b>Prices and hours</b> were checked on the date shown in each trip’s cost box. Small museums and winter boat timetables change often, so open the booking or source link before you leave.</li>
   <li><b>Book soon:</b> Christmas-week Airbnbs in San José, Albarracín and Cuenca old town are limited. Most allow free cancellation until a few days before.</li>
   <li><b>Check closer to the date:</b> the Tabarca boats, Fonts de l’Algar winter hours, Oasys/Fort Bravo winter days, Ciudad Encantada holiday hours, and the 2026 programmes for Ibi and Elche.</li>
   <li><b>Weather:</b> the coast is usually 16–18 °C and sunny, but a cold, wet spell (a <i>DANA</i>) can bring a day or two of heavy rain. Keep Murcia, Cartagena or Valencia as rainy-day backups.</li>
@@ -313,15 +457,28 @@ body.locked{overflow:hidden}
   <p><a href="https://www.escapadarural.com/blog/la-magia-de-la-ciudad-encantada-de-cuenca-en-invierno/">Ciudad Encantada in winter</a></p>
   <p><a href="https://spainseeker.com/en/guides/when-to-visit-albarracin">Albarracín in winter</a></p>
   <p><a href="https://linkalicante.com/en/barranc-infern-hike-prcv147">Barranc de l’Infern PR-CV 147</a></p>
+  <p><a href="https://www.elespanol.com/alicante/vivir/20240730/aventurate-via-ferrata-larga-comunitat-ver-precioso-atardecer-metros-suelo-trt/874162731_0.html">Redován via ferrata, El Español</a></p>
+  <p><a href="https://www.civitatis.com/en/redovan/via-ferrata-alicante/">Redován via ferrata, Civitatis</a></p>
+  <p><a href="https://www.picuco.com/es-es/activities/via-ferrata-callosa-segura-alicante">Callosa de Segura via ferrata, Picuco</a></p>
+  <p><a href="https://www.civitatis.com/en/callosa-de-segura/callosa-de-segura-via-ferrata">Callosa de Segura via ferrata, Civitatis</a></p>
+  <p><a href="https://alpinverse.com/en/ferrata/Via_Ferrata_Ponoig_-_Ponotx">Ponoig via ferrata, AlpinVerse</a></p>
+  <p><a href="https://www.comunitatvalenciana.com/es/inspirate/forat-de-bernia">Forat de Bèrnia, Comunitat Valenciana</a></p>
+  <p><a href="https://www.escapadarural.com/blog/subida-puig-campana-alicante/">Puig Campana routes, Escapada Rural</a></p>
+  <p><a href="https://senders.femecv.com/en/sendero/ver/pr-cv-2">Cabeçó d’Or PR-CV 2, FEMECV</a></p>
+  <p><a href="https://www.valenciabonita.es/2018/05/10/las-espectaculares-cuevas-del-canelobre-de-busot/">Canelobre caves hours, Valencia Bonita</a></p>
+  <p><a href="https://es.wikiloc.com/waypoints/M8Vhns/simas-de-partegat">Aitana from Font de Partegat, Wikiloc</a></p>
+  <p><a href="https://www.senditur.com/en/route/greenway-of-the-serpis-river/">Serpis greenway, Senditur</a></p>
+  <p><a href="https://www.comunitatvalenciana.com/es/inspirate/ruta-al-faro-del-albir">Albir lighthouse route, Comunitat Valenciana</a></p>
+  <p>Each trip also lists its own sources at the bottom of its page.</p>
   <p>Drive times: OSRM routing (rounded); Airbnb prices: airbnb.com search, 18 Nov 2026; photos: Wikimedia Commons (credited on each photo).</p>
  </div>
 </section>
-<footer>Made 18 Nov 2026 from the Basecamp project “Spain Dec ’26”, reorganised 19 Nov. Drive times: OSRM routing (scaled, rounded). Photos: Wikimedia Commons, credited on each photo. Map tiles © Esri; map data © OpenStreetMap contributors.</footer>
+<footer>Made 18 Nov 2026 from the Basecamp project “Spain Dec ’26”; hikes &amp; via ferrata added 25 Nov; scenic drives, animals, museums, thrills, more trips, costs, seasons and videos added 18 Dec. Drive times: OSRM routing (scaled, rounded). Photos: Wikimedia Commons, credited on each photo. Videos: YouTube, by their channels. Map tiles © Esri; map data © OpenStreetMap contributors. The shortlist is stored only in your browser.</footer>
 
 </div>
 
 <div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-label="Trip details">
- <div class="dbar"><div class="in"><button type="button" id="back">← All trips</button><span class="crumb" id="dcrumb"></span><span class="sp"></span></div></div>
+ <div class="dbar"><div class="in"><button type="button" id="back">← All trips</button><span class="crumb" id="dcrumb"></span><span class="sp"></span><button type="button" id="dstar" data-star="">☆ Shortlist</button><button type="button" id="ddone" data-done="">Mark done</button></div></div>
  <div class="dwrap" id="dbody"></div>
 </div>
 
@@ -329,5 +486,14 @@ body.locked{overflow:hidden}
 <script>const EVENTS=[{"ll": [38.349, -0.478], "t": "Christmas in Alicante", "s": "Dec – 6 Jan", "q": "Alicante centre"}, {"ll": [38.266, -0.698], "t": "Venida de la Virgen", "s": "26 – 30 Dec", "q": "Elche & Santa Pola"}, {"ll": [38.626, -0.572], "t": "Els Enfarinats", "s": "28 Dec", "q": "Ibi"}, {"ll": [38.349, -0.478], "t": "New Year’s Eve", "s": "31 Dec", "q": "Any town square"}, {"ll": [38.698, -0.474], "t": "Three Kings in Alcoy", "s": "3 – 5 Jan 2027", "q": "Alcoy"}];</script>
 <script src="data.js"></script>
 <script src="trips.js"></script>
+<script src="hikes.js"></script>
+<script src="trips-more.js"></script>
+<script src="multi-more.js"></script>
+<script src="hikes-more.js"></script>
+<script src="drives.js"></script>
+<script src="wild.js"></script>
+<script src="sights.js"></script>
+<script src="thrills.js"></script>
+<script src="enrich.js"></script>
 <script src="app.js"></script>
 </body></html>
