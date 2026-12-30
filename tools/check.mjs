@@ -2,7 +2,7 @@
 import fs from 'fs'; import vm from 'vm'; import path from 'path'; import { fileURLToPath } from 'url';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ctx = vm.createContext({});
-const files = ['data.js', 'trips.js', 'hikes.js', 'trips-more.js', 'multi-more.js', 'hikes-more.js', 'drives.js', 'wild.js', 'sights.js', 'thrills.js', 'enrich.js'];
+const files = ['data.js', 'next.js', 'trips.js', 'hikes.js', 'trips-more.js', 'multi-more.js', 'hikes-more.js', 'drives.js', 'wild.js', 'sights.js', 'thrills.js', 'enrich.js'];
 let bad = 0; const err = (...a) => { bad++; console.log('✗', ...a); };
 for (const f of files) {
   if (!fs.existsSync(path.join(root, f))) { console.log('– missing', f); continue; }
@@ -10,7 +10,7 @@ for (const f of files) {
 }
 const get = n => { try { return vm.runInContext(n, ctx); } catch { return null; } };
 const PHOTOS = get('PHOTOS'), ROUTES = get('ROUTES'), ENRICH = get('ENRICH') || {};
-const groups = { day: [...get('DAY_TRIPS'), ...(get('MORE_DAY_TRIPS') || [])], hike: [...get('HIKES'), ...(get('MORE_HIKES') || [])], drive: get('DRIVES') || [], wild: get('WILD') || [], sight: get('SIGHTS') || [], thrill: get('THRILLS') || [], multi: [...get('MULTI_TRIPS'), ...(get('MORE_MULTI') || [])] };
+const groups = { next: get('NEXT') || [], day: [...get('DAY_TRIPS'), ...(get('MORE_DAY_TRIPS') || [])], hike: [...get('HIKES'), ...(get('MORE_HIKES') || [])], drive: get('DRIVES') || [], wild: get('WILD') || [], sight: get('SIGHTS') || [], thrill: get('THRILLS') || [], multi: [...get('MULTI_TRIPS'), ...(get('MORE_MULTI') || [])] };
 const all = Object.entries(groups).flatMap(([k, l]) => l.map(t => ({ ...t, ...(ENRICH[t.id] || {}), cat: k })));
 const ids = new Set();
 const isArr = Array.isArray, ll = p => isArr(p) && p.length === 2 && p[0] > 35 && p[0] < 44 && p[1] > -8 && p[1] < 5;
@@ -45,6 +45,11 @@ for (const t of all) {
   if (!isArr(t.tips)) e('tips missing');
   if (!isArr(t.stops) || !t.stops.length) e('stops missing'); else for (const s of t.stops) if (!ll(s[1])) e('bad stop', JSON.stringify(s));
   for (const p of t.pairs || []) if (!all.find(x => x.id === p)) e('pairs with unknown id', p);
+  if (t.cat === 'next') {
+    for (const k of ['when', 'who']) if (!t[k]) e('missing', k);
+    for (const k of ['kv', 'todo', 'tables', 'drive_']) if (!isArr(t[k]) || !t[k].length) e('missing', k);
+    for (const x of t.tables || []) for (const r of x.rows) if (r.length !== x.cols.length) e('table', x.id, 'row has the wrong number of cells');
+  }
   if (t.cat === 'hike') {
     if (!['hike', 'ferrata'].includes(t.type)) e('type'); if (!get('GRADE')[t.grade]) e('grade');
     for (const k of ['dist', 'gain', 'trail']) if (!t[k]) e('missing', k);

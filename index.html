@@ -193,6 +193,16 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-fa
 .tile.multi{border-top:4px solid var(--c)}
 .tile.multi h3{font-size:34px;color:var(--c)}
 .tile.multi .name{font-family:var(--ui);font-weight:600;font-size:17px;line-height:1.25}
+.tiles.one{grid-template-columns:1fr}
+.tile.wide{border-top:4px solid var(--terra)}
+.tile.wide>a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.tile.wide .ph{aspect-ratio:auto;height:100%;min-height:340px} .tile.wide .ph img{position:absolute;inset:0}
+.tile.wide .tb{padding:22px 58px 22px 24px;gap:12px;align-content:center}
+.tile.wide h3{font-size:clamp(32px,4vw,44px)} .tile.wide .meta{font-size:15px;display:grid;gap:4px} .tile.wide .btn{font-family:var(--ui);font-weight:600;font-size:15px;justify-self:start}
+@media (max-width:760px){.tile.wide>a{display:flex}.tile.wide .ph{height:auto;min-height:0;aspect-ratio:4/3}.tile.wide .tb{padding:16px}}
+.longt .plan li{grid-template-columns:88px minmax(0,1fr)}
+.tbl{display:grid;gap:8px;min-width:0;scroll-margin-top:60px} .tbl .stays td:last-child:not(:first-child){font-weight:inherit} .stays tr.pick td{background:var(--terra-soft)}
+@media (max-width:640px){#stay .stays,#ferrata .stays{min-width:640px}}
 .filters{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--ui)}
 .filters button{cursor:pointer;font:inherit;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -297,16 +307,22 @@ body.locked{overflow:hidden}
 @media (max-width:600px){.pn span{order:3;width:100%;text-align:center}}
 </style></head>
 <body>
-<nav class="nav"><div class="in"><a href="#picks">★ Shortlist</a><a href="#day">Day trips <i></i></a><a href="#hike">Hikes &amp; ferrata <i></i></a><a href="#drive">Scenic drives <i></i></a><a href="#wild">Animals <i></i></a><a href="#sight">Museums &amp; sights <i></i></a><a href="#thrill">Thrills <i></i></a><a href="#multi">Multi-day <i></i></a><a href="#now">Dec ’26</a><a href="#map">Map</a><a href="#practical">Practical</a></div><div class="bar" id="bar"></div></nav>
+<nav class="nav"><div class="in"><a href="#next">🎆 Next up</a><a href="#picks">★ Shortlist</a><a href="#day">Day trips <i></i></a><a href="#hike">Hikes &amp; ferrata <i></i></a><a href="#drive">Scenic drives <i></i></a><a href="#wild">Animals <i></i></a><a href="#sight">Museums &amp; sights <i></i></a><a href="#thrill">Thrills <i></i></a><a href="#multi">Multi-day <i></i></a><a href="#now">Dec ’26</a><a href="#map">Map</a><a href="#practical">Practical</a></div><div class="bar" id="bar"></div></nav>
 <div class="wrap">
 
 <header class="top">
- <p class="eyebrow">Aidas, Veronica &amp; Aukse · trip ideas · updated 18 Dec 2026</p>
+ <p class="eyebrow">Aidas, Veronica &amp; Aukse · trip ideas · updated 30 Dec 2026</p>
  <h1>Spain <span>from Torrevieja</span></h1>
  <p class="sub">Everything worth doing from Mom’s house, for this trip and the next ones. Each tile is one outing that starts and ends at home, with a timed plan, a map, what it costs and when it’s good. Tap ☆ to shortlist, use the bar above to filter, and open a tile for photos, videos and the route.</p>
  <ul class="facts" id="facts"></ul>
  <div class="mosaic"><figure class="ph big"><img src="img/monsul.jpg" alt="Cabo de Gata" width="1200" height="798"><span class="lbl">Cabo de Gata</span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Playa_de_M%C3%B3nsul,_San_Jos%C3%A9,_Almer%C3%ADa.jpg" target="_blank" rel="noopener">Vadevoz · CC0</a></figcaption></figure><figure class="ph "><img src="img/albarracin.jpg" alt="Albarracín" width="1200" height="830"><span class="lbl">Albarracín</span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Albarrac%C3%ADn,_Teruel,_Espa%C3%B1a,_2014-01-10,_DD_120.JPG" target="_blank" rel="noopener">Diego Delso · CC BY-SA 3.0</a></figcaption></figure><figure class="ph "><img src="img/guadalest.jpg" alt="Guadalest" width="1200" height="800"><span class="lbl">Guadalest</span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Campanario,_Guadalest,_Alicante,_Espa%C3%B1a,_2023-01-21,_DD_21.jpg" target="_blank" rel="noopener">Diego Delso · CC BY-SA 4.0</a></figcaption></figure></div>
 </header>
+
+<section class="block" id="next">
+ <h2 class="sec">Next up <span class="count" id="count-next"></span></h2>
+ <div class="tiles one" id="tiles-next"></div>
+ <p class="none" id="none-next" hidden>Nothing here matches the filters in the bar above.</p>
+</section>
 
 <section class="block" id="picks">
  <h2 class="sec">Your shortlist</h2>
@@ -389,13 +405,14 @@ body.locked{overflow:hidden}
   <div class="seg s1"><b>16 – 20 Dec</b><small>Just you two. The time for the big hikes Mom won’t do.</small></div>
   <div class="seg s2"><b>21 – 23</b><small>Torrevieja with Mom: furniture plus short day trips</small></div>
   <div class="seg s3"><b>24 – 29 Dec</b><small>Room for one multi-day trip. Mom flies on the 29th.</small></div>
-  <div class="seg s4"><b>30 Dec → 14 Jan</b><small>New Year (Valencia is the plan), Kings, free days</small></div>
+  <div class="seg s4"><b>30 Dec → 14 Jan</b><small>New Year in Granada, Kings, free days</small></div>
  </div>
  <div class="seen"><span class="muted">Already seen, so skipped:</span><span class="chip done">Málaga</span><span class="chip done">Granada</span><span class="chip done">Gibraltar</span><span class="chip done">Cádiz</span><span class="chip done">Seville</span><span class="chip done">Caminito del Rey</span></div>
  <div class="notes"><h3>A quick rule of thumb for the dates</h3><ul>
   <li><b>16–20 Dec (you two):</b> anything from <a href="#hike">Hikes &amp; via ferrata</a> (there’s a sample week below), the <a href="#trip/infierno">Barranc de l’Infern</a>, <a href="#trip/ifach">Peñón de Ifach</a> or <a href="#trip/espuna">Sierra Espuña</a>, plus <a href="#trip/tabarca">Tabarca</a> if the boats run.</li>
   <li><b>21–23 Dec (with Mom):</b> the <a href="#trip/lagunarosa">pink lake</a>, <a href="#trip/elche">Elche</a>, <a href="#trip/calblanque">Calblanque &amp; Cabo de Palos</a>, <a href="#trip/alicante">Alicante</a>. Shop for Christmas on the 23rd.</li>
   <li><b>24–25 Dec:</b> plan around nature. Most sights, shops and many restaurants close on the afternoon of the 24th and all of the 25th, but beaches and trails don’t. For the 25th: <a href="#trip/dr-castillitos">Cabo de Palos to Castillitos</a>, a noon-to-sunset coast drive.</li>
+  <li><b>31 Dec – 1 Jan:</b> <a href="#trip/nye-granada">New Year’s Eve in Granada</a> with Nghia, plus a via ferrata on the 1st.</li>
   <li><b>24–29 Dec:</b> one multi-day trip fits here, ending back in Torrevieja (ALC is 35 min from the house). Mom’s flight on the 29th may mean coming home on the 28th.</li>
    <li><b>30 Dec – 14 Jan (you two, with the car):</b> the longer and colder options open up: a <a href="#multi">multi-day trip</a>, the <a href="#drive">scenic drives</a>, and anything in <a href="#thrill">Thrills</a> that needs a booked slot.</li>
  </ul></div>
@@ -473,7 +490,7 @@ body.locked{overflow:hidden}
   <p>Drive times: OSRM routing (rounded); Airbnb prices: airbnb.com search, 18 Nov 2026; photos: Wikimedia Commons (credited on each photo).</p>
  </div>
 </section>
-<footer>Made 18 Nov 2026 from the Basecamp project “Spain Dec ’26”; hikes &amp; via ferrata added 25 Nov; scenic drives, animals, museums, thrills, more trips, costs, seasons and videos added 18 Dec. Drive times: OSRM routing (scaled, rounded). Photos: Wikimedia Commons, credited on each photo. Videos: YouTube, by their channels. Map tiles © Esri; map data © OpenStreetMap contributors. The shortlist is stored only in your browser.</footer>
+<footer>Made 18 Nov 2026 from the Basecamp project “Spain Dec ’26”; hikes &amp; via ferrata added 25 Nov; scenic drives, animals, museums, thrills, more trips, costs, seasons and videos added 18 Dec; New Year’s Eve in Granada added 30 Dec. Drive times: OSRM routing (scaled, rounded). Photos: Wikimedia Commons, credited on each photo. Videos: YouTube, by their channels. Map tiles © Esri; map data © OpenStreetMap contributors. The shortlist is stored only in your browser.</footer>
 
 </div>
 
@@ -485,6 +502,7 @@ body.locked{overflow:hidden}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>const EVENTS=[{"ll": [38.349, -0.478], "t": "Christmas in Alicante", "s": "Dec – 6 Jan", "q": "Alicante centre"}, {"ll": [38.266, -0.698], "t": "Venida de la Virgen", "s": "26 – 30 Dec", "q": "Elche & Santa Pola"}, {"ll": [38.626, -0.572], "t": "Els Enfarinats", "s": "28 Dec", "q": "Ibi"}, {"ll": [38.349, -0.478], "t": "New Year’s Eve", "s": "31 Dec", "q": "Any town square"}, {"ll": [38.698, -0.474], "t": "Three Kings in Alcoy", "s": "3 – 5 Jan 2027", "q": "Alcoy"}];</script>
 <script src="data.js"></script>
+<script src="next.js"></script>
 <script src="trips.js"></script>
 <script src="hikes.js"></script>
 <script src="trips-more.js"></script>

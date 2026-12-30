@@ -5,6 +5,7 @@ outing that starts and ends at home in Torrevieja (`HOME = [37.9775, -0.6828]`).
 
 | File | Holds | Id prefix |
 |---|---|---|
+| `next.js` | the trip coming up, shown first (`NEXT`) | none |
 | `trips.js` | original day trips and multi-day trips | none |
 | `hikes.js` | original hikes and via ferratas | none |
 | `trips-more.js` | more day trips (`MORE_DAY_TRIPS`) | `dt-` |
@@ -81,6 +82,9 @@ Tags: `mom` (fine for a fit woman in her 60s who does not hike hard), `hike`, `c
 - Hikes: `type: 'hike'`, `grade: easy|moderate|hard|vhard`, `dist`, `gain`, `trail`, `bring: []`.
   Via ferratas: `type: 'ferrata'`, `kg: 'K3'`, optional `kNote`; `dist` = route length,
   `gain` = approach walk, `trail` = time on the mountain. See `hikes.js`.
+- Next up: see `next.js`. Adds `when`, `who`, `captions`, `kv` (headline boxes), `todo`, `tables`
+  (`{ id, title, cols, rows, note }`; ★ marks the pick), `drive_` (stops on the driving route) and
+  `city` (how many of the first stops the close-up map shows; a stop’s 4th field, `left` or `top`, moves its label). Empty the list to hide the section.
 - Multi-day trips: see `trips.js` (`days`, `nights`, `km`, `short`, `bases`, `color`,
   `weather`, `weatherNote`, `days_`, `stopsList` with `1` marking overnight stops, `stays`,
   `pros`, `cons`) plus `timing: ['…']` in place of `christmas`/`shorter`. The route key is the id.

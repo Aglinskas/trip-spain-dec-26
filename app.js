@@ -11,6 +11,7 @@ const list = n => { try { return (0, eval)(n) || []; } catch (e) { return []; } 
 const ENR = (() => { try { return (0, eval)('ENRICH'); } catch (e) { return {}; } })();
 
 const CATS = [
+  { k: 'next', label: 'Next up', one: 'Next up', icon: '🎆', v: '--terra', items: list('NEXT') },
   { k: 'day', label: 'Day trips', one: 'Day trip', icon: '🧭', v: '--sea', items: [...DAY_TRIPS, ...list('MORE_DAY_TRIPS')] },
   { k: 'hike', label: 'Hikes & via ferrata', one: 'Hike', icon: '🥾', v: '--olive', items: [...HIKES, ...list('MORE_HIKES')] },
   { k: 'drive', label: 'Scenic drives', one: 'Scenic drive', icon: '🛣️', v: '--ochre', items: list('DRIVES') },
@@ -85,6 +86,13 @@ function tileHtml(t) {
   const pic = multi ? `<div class="tmap"><div class="lm" id="tm-${t.id}"></div></div>`
     : photo(t.cover, { alt: t.title, link: false, dir: 't/' }).replace('</figure>', `<span class="dur">${hrs(t.total)}</span></figure>`);
   let body;
+  if (t.cat === 'next') return `<div class="tile wide" id="tile-${t.id}" data-id="${t.id}">
+    <a href="#trip/${t.id}">${photo(t.cover, { alt: t.title, link: false, lazy: false }).replace('</figure>', `<span class="dur">${esc(t.when)}</span></figure>`)}<div class="tb">
+      <div class="where">${esc(t.who)}</div><h3>${esc(t.title)}</h3><p>${t.summary}</p>
+      <div class="meta">${t.kv.slice(2).map(([v, l]) => `<span><b>${v}</b> ${l}</span>`).join('')}</div>
+      <span class="btn">Open the plan: times, rooms, buses, map →</span></div></a>
+    <span class="donebadge">✓ Done</span>
+    <button type="button" class="star" data-star="${t.id}" aria-label="Add to shortlist" title="Shortlist">☆</button></div>`;
   if (multi) body = `<h3>${t.days} days · ${t.nights} nights</h3><div class="name">${esc(t.title)}</div>
       <div class="meta"><span>🚗 ≈ ${t.km} km</span><span>🛏 ${esc(t.bases)}</span>${t.eur !== null ? `<span><b>${eur(t)}</b> for two</span>` : ''}</div>
       <div class="tags">${tagChips(t)}</div>`;
@@ -212,7 +220,7 @@ function renderShortlist() {
 function gallery(t) {
   return `<div class="gal">${t.photos.map((p, i) => {
     const r = Math.min(Math.max(PHOTOS[p].w / PHOTOS[p].h, 1), 2).toFixed(3);
-    return photo(p, { lazy: i > 0, alt: t.title }).replace('<figure class="ph ', `<figure style="--r:${r}" class="ph `);
+    return photo(p, { lazy: i > 0, alt: t.title, label: (t.captions || {})[p] || '' }).replace('<figure class="ph ', `<figure style="--r:${r}" class="ph `);
   }).join('')}</div>`;
 }
 // Video thumbnails; a tap swaps in the player, so nothing loads from YouTube until asked.
@@ -226,7 +234,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-yt]'); if (!b) return;
   b.outerHTML = `<div class="vthumb"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
 });
-let dmap = null;
+let dmap = null, cmap = null;
 function mapsRoute(stops) {
   const home = HOME.join(',');
   const wp = stops.map(s => s[1].join(',')).join('|');
@@ -248,9 +256,9 @@ const planHtml = t => `<div style="display:grid;gap:10px"><h3 class="h3" style="
 const noteBox = (title, items, c) => items && items.length ? `<div class="notes"${c ? ` style="border-left-color:${c}"` : ''}><h3>${title}</h3><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
 function costBox(t) {
   if (!t.cost) return '';
-  return `<div class="notes cost"><h3>What it costs${t.eur !== null ? ` <span>≈ €${t.eur} for two</span>` : ''}</h3>
+  return `<div class="notes cost"><h3>What it costs${t.cost.head ? ` <span>${t.cost.head}</span>` : t.eur !== null ? ` <span>≈ €${t.eur} for two</span>` : ''}</h3>
     <table>${(t.cost.items || []).map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
-    <p class="small muted">Two adults sharing one car, food not counted. Fuel at about €0.10 per km.${t.checked ? ' Prices checked ' + t.checked + '.' : ''}</p></div>`;
+    <p class="small muted">${t.cost.note || 'Two adults sharing one car, food not counted. Fuel at about €0.10 per km.'}${t.checked ? ' Prices checked ' + t.checked + '.' : ''}</p></div>`;
 }
 function whenBox(t) {
   if (!t.best && !t.seasonNote) return '';
@@ -291,6 +299,32 @@ function dayDetail(t) {
   ${sourcesHtml(t)}
   ${pairsHtml(t)}
   ${prevNext(t)}`;
+}
+// The trip coming up: a to-do list first, then the plan, then tables for rooms, tickets and routes.
+const tableHtml = x => `<div class="tbl" id="${x.id}"><h3 class="h3">${x.title}</h3><div class="tblwrap"><table class="stays"><thead><tr>${x.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
+  ${x.rows.map(r => `<tr${r.join('').includes('★') && x.rows.length > 2 ? ' class="pick"' : ''}>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${x.note ? `<p class="small muted">${x.note}</p>` : ''}</div>`;
+function nextDetail(t) {
+  const c = CAT[t.cat], col = css(c.v);
+  return `
+  <p class="eyebrow" style="color:${col}">${c.icon} ${c.one} · ${esc(t.when)} · ${esc(t.where)}</p>
+  <h2>${esc(t.title)}</h2>
+  <div class="kv">${t.kv.map(([v, l], i) => `<div${i ? '' : ` style="border-top:3px solid ${col}"`}><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  <p class="lead">${t.summary}</p>
+  ${noteBox('Still to do', t.todo, col)}
+  ${gallery(t)}
+  <div class="tw" style="--c:${col}">
+    <div class="longt">${planHtml(t)}</div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <h3 class="h3" style="margin-top:0">Granada close-up</h3>
+      <div class="dmap" id="cmap"></div>
+      <h3 class="h3">The whole route</h3>
+      <div class="dmap" id="dmap"></div>
+      <div class="btnrow"><a class="btn" href="${mapsRoute(t.drive_.map(i => t.stops[i]))}" target="_blank" rel="noopener">Open the route in Google Maps ↗</a>${t.stops.map(s => `<a class="btn ghost" href="${gm(s[2] || s[0])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join('')}</div>
+    </div>
+  </div>
+  ${t.tables.map(tableHtml).join('')}
+  <div class="grid2">${noteBox('Good to know', t.tips)}${costBox(t)}</div>
+  ${sourcesHtml(t)}`;
 }
 function hikeDetail(t) {
   const c = css(GRADE_VAR[t.grade]), fer = t.type === 'ferrata';
@@ -347,7 +381,18 @@ function multiDetail(t) {
   ${sourcesHtml(t)}
   ${prevNext(t)}`;
 }
+function drawCityMap(t) {
+  if (cmap) { cmap.remove(); cmap = null; }
+  if (!t.city || !$('#cmap')) return;
+  cmap = L.map('cmap', { scrollWheelZoom: false }); tiles(cmap);
+  // A stop's fourth field says which side its label goes on, so labels don't cover other pins.
+  t.stops.slice(0, t.city).forEach((s, i) => L.marker(s[1], { icon: num(i + 1, colorOf(t)) })
+    .bindTooltip(esc(s[0].split(' (')[0]), { permanent: true, direction: s[3] || 'right', offset: { left: [-10, 0], top: [0, -10] }[s[3]] || [10, 0] })
+    .bindPopup(`<b>${esc(s[0])}</b><br><a href="${gm(s[2] || s[0])}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`).addTo(cmap));
+  cmap.fitBounds(L.latLngBounds(t.stops.slice(0, t.city).map(s => s[1])), { padding: [34, 34] });
+}
 function drawDetailMap(t) {
+  drawCityMap(t);
   if (dmap) { dmap.remove(); dmap = null; }
   dmap = L.map('dmap', { scrollWheelZoom: false }); tiles(dmap);
   const color = colorOf(t), r = routeOf(t);
@@ -384,7 +429,7 @@ function route() {
     return;
   }
   $('#dcrumb').textContent = CAT[t.cat].label;
-  $('#dbody').innerHTML = t.cat === 'hike' ? hikeDetail(t) : t.cat === 'multi' ? multiDetail(t) : dayDetail(t);
+  $('#dbody').innerHTML = t.cat === 'next' ? nextDetail(t) : t.cat === 'hike' ? hikeDetail(t) : t.cat === 'multi' ? multiDetail(t) : dayDetail(t);
   detail.hidden = false; document.body.classList.add('locked'); detail.scrollTop = 0;
   document.title = t.title + ' · Spain from Torrevieja';
   syncDetailButtons();
@@ -396,6 +441,11 @@ function closeDetail() {
   route();
 }
 $('#back').addEventListener('click', closeDetail);
+// Links to a table inside the open trip: scroll there, but leave the #trip/... address alone.
+$('#dbody').addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), x = a && !a.hash.startsWith('#trip/') && $('#dbody').querySelector(a.hash);
+  if (x) { e.preventDefault(); x.scrollIntoView({ behavior: 'smooth' }); }
+});
 addEventListener('keydown', e => {
   if (detail.hidden || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === 'Escape') closeDetail();
