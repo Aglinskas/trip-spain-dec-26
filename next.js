@@ -62,7 +62,7 @@ const NEXT = [
     { id: 'ferrata', title: 'Via ferrata on 1 January', cols: ['Route', 'Grade', 'From Granada', 'Time on it', 'Good to know'],
       rows: [
         ['<b>★ <a href="https://www.rocjumper.com/via-ferrata/colmena-quentar/" target="_blank" rel="noopener">La Colmena, Quéntar</a></b>', 'K3, optional K4', '30 min', '≈ 1 h', '5 min walk in. The K4 branch has a 33 m zip line (bring a pulley).'],
-        ['<a href="https://www.rocjumper.com/via-ferrata/fuente-vieja-moclin/" target="_blank" rel="noopener">Pueblos de Moclín</a>', 'K2', '≈ 45 min', '≈ 40 min', 'Easier. Has a 22 m zip line, so ask about a way round it if you have no pulley.'],
+        ['<a href="https://www.rocjumper.com/via-ferrata/pueblos-moclin/" target="_blank" rel="noopener">Pueblos de Moclín</a>', 'K2', '≈ 45 min', '≈ 40 min', 'Easier. Has a 22 m zip line, so ask about a way round it if you have no pulley.'],
       ],
       note: 'Both were listed as open, but that isn’t confirmed for this week. A comment on one blog mentions a loose anchor and a broken rung at La Colmena: check each piece, and turn back if the cable looks damaged. Guided backup: <a href="https://gualay.com/vias-ferratas-granada/" target="_blank" rel="noopener">Gualay ↗</a>, 633 455 444 (Moclín €45 each).' },
   ],
